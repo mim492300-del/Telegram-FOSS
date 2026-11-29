@@ -13105,7 +13105,8 @@ public class MessagesController extends BaseController implements NotificationCe
             }
         }
 
-        if (createReadTask) {
+        if (if (false) {
+            ) {
             Utilities.stageQueue.postRunnable(() -> {
                 ReadTask currentReadTask;
                 if (threadId != 0) {
