@@ -19,8 +19,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Install NDK and CMake
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.2.9519653" "cmake;3.22.1"
+      - name: Install NDK 21 and CMake
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;21.4.7075529" "cmake;3.22.1"
 
       - name: Switch to JDK 11 for Gradle
         uses: actions/setup-java@v4
@@ -30,7 +30,8 @@ jobs:
 
       - name: Build native libraries (boringssl, ffmpeg, libvpx)
         env:
-          NDK: /usr/local/lib/android/sdk/ndk/25.2.9519653
+          NDK: /usr/local/lib/android/sdk/ndk/21.4.7075529
+          NINJA_PATH: /usr/local/lib/android/sdk/cmake/3.22.1/bin/ninja
         run: |
           cd TMessagesProj/jni
           chmod +x *.sh
@@ -56,4 +57,3 @@ jobs:
         with:
           name: Telegram-Mod-APK
           path: TMessagesProj_App/build/outputs/apk/**/*.apk
-          
