@@ -20,7 +20,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Install NDK and CMake
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.2.9519653" "cmake;3.22.1"
+        run: yes | SKIP_JDK_VERSION_CHECK=true $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.2.9519653" "cmake;3.22.1"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
