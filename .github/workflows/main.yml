@@ -28,6 +28,11 @@ jobs:
           java-version: '11'
           distribution: 'temurin'
 
+      - name: Create API_KEYS file
+        run: |
+          echo "APP_ID = 31794394" > API_KEYS
+          echo "APP_HASH = fe7adb55f265918d34841da498813a2" >> API_KEYS
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
@@ -39,4 +44,5 @@ jobs:
         with:
           name: Telegram-Mod-APK
           path: TMessagesProj_App/build/outputs/apk/**/*.apk
+          
           
