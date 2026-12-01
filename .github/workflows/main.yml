@@ -37,7 +37,7 @@ jobs:
           export PATH="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
           cd TMessagesProj/jni
           chmod +x *.sh
-          sed -i 's/-DCONFIG_LINUX_PERF=0/-DCONFIG_LINUX_PERF=0 -Wno-implicit-function-declaration -include limits.h/g' build_ffmpeg_clang.sh
+          sed -i 's/-Os /-Os -Wno-implicit-function-declaration -Wno-error -include limits.h /g' build_ffmpeg_clang.sh
           ./patch_boringssl.sh
           ./build_boringssl.sh
           ./patch_ffmpeg.sh
